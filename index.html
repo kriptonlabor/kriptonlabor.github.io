@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kripton Labor – AI Szinkron &amp; Magyarítások</title>
+  <meta name="description" content="Kripton Labor: magyar AI szinkronok és játékfordítások stúdióminőségben." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#fooldal" class="brand" aria-label="Kripton Labor Főoldal" style="width: auto; max-width: none; max-height: none;">
+        <img src="./assets/kripton-combined-logo.png" alt="Kripton Labor logó" class="brand-logo" style="height: 115px; width: auto; max-width: none; max-height: none;" />
+        <span class="brand-sub">MAGYARÍTÁSOK</span>
+      </a>
+      <nav class="main-nav" aria-label="Fő navigáció">
+        <a href="#magyaritasok">Magyarítások</a>
+        <a href="#laborrol">A Laborról</a>
+        <a href="https://discord.gg/UnpQjv95Yf" target="_blank" rel="noopener">Discord</a>
+        <a href="https://www.youtube.com/@KriptonLabor" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ef4444" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube csatornám</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="fooldal" class="hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-row">
+            <span class="red-dot" aria-hidden="true"></span>
+            <span class="eyebrow">KRIPTON LABOR • LOKALIZÁCIÓ</span>
+          </div>
+          <h1>Mert szinkronnal minden játék <span class="cinema-accent">ABSZOLÚT CINEMA!</span></h1>
+          <p class="hero-lead">
+            Filmes hangulat, karakterhű hangklónozás és gondosan lektorált magyar feliratok – egy helyen a Kripton Labor műhelyéből.
+          </p>
+          <div class="hero-actions">
+            <a href="#magyaritasok" class="btn btn-red">Magyarítások böngészése →</a>
+            <a href="https://discord.gg/UnpQjv95Yf" target="_blank" rel="noopener" class="btn btn-dark">Discord</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="stats-bar" aria-label="Katalógus statisztikák">
+      <div class="container stats-bar-grid">
+        <div class="stat-bar-item">
+          <span class="stat-bar-value">4</span>
+          <span class="stat-bar-label">Projekt a katalógusban</span>
+        </div>
+        <div class="stat-bar-item">
+          <span class="stat-bar-value">2</span>
+          <span class="stat-bar-label">Elérhető letöltés</span>
+        </div>
+        <div class="stat-bar-item">
+          <span class="stat-bar-value">HU</span>
+          <span class="stat-bar-label">Magyar feliratok és szinkronok</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="magyaritasok" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Magyarítások</h2>
+            <p class="section-sub">Válassz kategóriát, keress játékra, és töltsd le a legfrissebb kiadásokat.</p>
+          </div>
+          <div class="catalog-controls">
+            <div class="filter-tabs" role="tablist" aria-label="Magyarítás szűrő">
+              <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Összes</button>
+              <button class="filter-btn" data-filter="ai-szinkron" role="tab" aria-selected="false">AI Szinkron</button>
+              <button class="filter-btn" data-filter="magyar-felirat" role="tab" aria-selected="false">Magyar felirat</button>
+            </div>
+            <input type="search" id="game-search" class="search-input" placeholder="Játék keresése..." aria-label="Játék keresése" />
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="laborrol" class="section section-alt">
+      <div class="container about-grid">
+        <div class="about-card">
+          <h2>A Laborról</h2>
+          <p>
+            A <strong>Kripton Labor</strong> mögött egy vállalkozó, de mindenekelőtt egy vérbeli gamer áll, aki hobbi szinten, tiszta szenvedélyből gyárt magyar AI szinkronokat és feliratokat a kedvenc történetközpontú játékaihoz.
+          </p>
+          <p>
+            Minden projekt karakterhű hangreferenciákkal, az eredetihez igazított hangerő-dinamikával és kézi utómunkával készül a saját műhelyemben – azért, hogy a legnagyobb élményeket és a különleges indie horrorokat magyarul is átélhessük, teljesen ingyen. Célom, hogy a legütősebb sztorik és horrorjátékok magyar hanggal is igazi moziélményt adjanak – az elkészült munkák nyíltan letölthetők, a szinkronos teszteket és végigjátszásokat pedig a <a href="https://www.youtube.com/@KriptonLabor" target="_blank" rel="noopener" style="color: #ef4444; font-weight: 600;">Kripton Labor YouTube-csatornámon</a> is követhetitek.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value">🎙️ Karakterhű AI hangklónozás</span>
+            <span class="stat-label">Projektspecifikus, eredeti referenciákra épülő hangprofilok</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">🎚️ Stúdiószintű hangerő-illesztés</span>
+            <span class="stat-label">Eredetihez igazított EBU R128 dinamika és 48 kHz PCM_16</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value">🎁 100% ingyenes közösségi kiadások</span>
+            <span class="stat-label">Nyílt, bárki számára szabadon letölthető magyarítások</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kapcsolat" class="section community-bar">
+      <div class="container community-inner">
+        <div>
+          <h2>Csatlakozz a Laborhoz.</h2>
+          <p>Kövesd a készülő szinkronokat, teszteket és frissítéseket közvetlenül a közösségi csatornákon.</p>
+        </div>
+        <div class="contact-actions">
+          <a href="https://discord.gg/UnpQjv95Yf" target="_blank" rel="noopener" class="btn btn-red">Discord közösség</a>
+          <a href="https://www.youtube.com/@KriptonLabor" target="_blank" rel="noopener" class="btn btn-dark">YouTube</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand" style="width: auto; max-width: none; max-height: none;">
+        <img src="./assets/kripton-combined-logo.png" alt="Kripton Labor logó" class="brand-logo" style="height: 115px; width: auto; max-width: none; max-height: none;" />
+        <span class="brand-sub">MAGYARÍTÁSOK</span>
+      </div>
+      <span>© 2026 KRIPTON LABOR</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

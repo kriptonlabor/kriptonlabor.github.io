@@ -1,0 +1,141 @@
+const projects = [
+  {
+    title: "GWENT: The Witcher Card Game",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    released: true,
+    statusLabel: "• Megjelent",
+    progress: 100,
+    cover: "./assets/covers/gwent.jpg",
+    description: "Teljes magyar AI szinkroncsomag telepítővel és karakterhű hangprofilokkal.",
+    githubUrl: "https://github.com",
+    buttonLabel: "Letöltés >"
+  },
+  {
+    title: "Merry Nightmares",
+    category: "magyar-felirat",
+    categoryLabel: "Magyar felirat",
+    released: true,
+    statusLabel: "• Megjelent",
+    progress: 100,
+    cover: "./assets/covers/merry-nightmares.jpg",
+    description: "Teljes magyar felirat és lokalizált játékelemek önálló telepítővel.",
+    githubUrl: "https://github.com",
+    buttonLabel: "Letöltés >"
+  },
+  {
+    title: "Grand Theft Auto VI",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 10,
+    cover: "./assets/covers/gta-vi.jpg",
+    description: "Előkészítés alatt álló magyar AI szinkron projekt előzetes és párbeszéd-tesztekkel.",
+    buttonLabel: "Részletek >"
+  },
+  {
+    title: "Resident Evil Requiem",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 10,
+    cover: "./assets/covers/resident-evil-requiem.jpg",
+    description: "Projektspecifikus karakterprofilokkal és stúdióminőségű magyar AI szinkronnal készül.",
+    buttonLabel: "Részletek >"
+  }
+];
+
+const grid = document.getElementById("projects-grid");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const searchInput = document.getElementById("game-search");
+
+let activeFilter = "all";
+let searchQuery = "";
+
+function renderProjects() {
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = projects.filter((p) => {
+    const matchesFilter = activeFilter === "all" || p.category === activeFilter;
+    const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+    return matchesFilter && matchesSearch;
+  });
+
+  grid.innerHTML = filtered.map((p) => {
+    const badgeClass = p.category === "ai-szinkron" ? "badge-dub" : "badge-sub";
+    const statusClass = p.released ? "status-released" : "status-wip";
+    return `
+      <article class="project-card">
+        <img src="${p.cover}" alt="${p.title} borítókép" class="card-cover" />
+        <div class="card-body">
+          <div>
+            <div class="card-top">
+              <span class="badge ${badgeClass}">${p.categoryLabel}</span>
+              <span class="status-badge ${statusClass}">${p.statusLabel}</span>
+            </div>
+            <h3>${p.title}</h3>
+            <p>${p.description}</p>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head">
+              <span>Készültség</span>
+              <span>${p.progress}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${p.progress}%"></div>
+            </div>
+          </div>
+          ${p.githubUrl
+            ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-full">${p.buttonLabel}</a>`
+            : `<button type="button" class="btn btn-dark btn-full" disabled>${p.buttonLabel}</button>`}
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  attachCardTilt();
+}
+
+function attachCardTilt() {
+  const cards = document.querySelectorAll(".project-card");
+  cards.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+      const rotateY = ((x / rect.width) - 0.5) * 14;
+      const rotateX = ((0.5 - (y / rect.height)) * 14);
+      card.style.setProperty("--glare-x", `${px.toFixed(1)}%`);
+      card.style.setProperty("--glare-y", `${py.toFixed(1)}%`);
+      card.style.transform = `perspective(900px) translateY(-6px) scale(1.02) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
+    activeFilter = btn.dataset.filter;
+    renderProjects();
+  });
+});
+
+if (searchInput) {
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderProjects();
+  });
+}
+
+renderProjects();
