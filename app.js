@@ -8,7 +8,7 @@ const projects = [
     progress: 100,
     cover: "./assets/covers/gwent.jpg",
     description: "Teljes magyar AI szinkroncsomag telepítővel és karakterhű hangprofilokkal.",
-    githubUrl: "https://github.com/kriptonlabor/GWENT-Hungarian-AI-Dubbing",
+    githubUrl: "https://github.com/kriptonlabor/GWENT-Hungarian-AI-Dubbing/raw/main/GWENT_1.1_Nexus_forraskod_es_build.zip",
     buttonLabel: "Letöltés >"
   },
   {
@@ -20,7 +20,7 @@ const projects = [
     progress: 100,
     cover: "./assets/covers/merry-nightmares.jpg",
     description: "Teljes magyar felirat és lokalizált játékelemek önálló telepítővel.",
-    githubUrl: "https://github.com/kriptonlabor/Merry-Nightmares-Hungarian/releases/latest/download/Merry_Nightmares_Magyaritas_Kripton_Studio.exe",
+    githubUrl: "https://github.com/kriptonlabor/Merry-Nightmares-Hungarian/releases/download/v1.0.0/Merry_Nightmares_Magyaritas_Kripton_Studio.exe",
     buttonLabel: "Letöltés >"
   },
   {
