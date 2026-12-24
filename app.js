@@ -52,7 +52,7 @@ const projects = [
     categoryLabel: "AI Szinkron",
     released: false,
     statusLabel: "• Készül",
-    progress: 10,
+    progress: 35,
     cover: "./assets/covers/bg3.jpg",
     description: "Előkészítés alatt álló magyar AI szinkronprojekt karakterhű hangprofilokkal és párbeszéd-tesztekkel.",
     buttonLabel: "Részletek >"
