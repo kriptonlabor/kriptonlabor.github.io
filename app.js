@@ -45,6 +45,17 @@ const projects = [
     description: "Teljes magyar szinkron v1.0 telepítővel: mind az 52 történeti jelenet és a játékmenet-beszólások (1 058 magyar szinkronsor).",
     githubUrl: "https://github.com/kriptonlabor/RE-Requiem-Magyar-Szinkron/releases/download/v1.0/Resident_Evil_Requiem_Magyar_Szinkron_v1.0_KriptonLabor.zip",
     buttonLabel: "Letöltés v1.0 >"
+  },
+  {
+    title: "Baldur's Gate 3",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 10,
+    cover: "./assets/covers/bg3.jpg",
+    description: "Előkészítés alatt álló magyar AI szinkronprojekt karakterhű hangprofilokkal és párbeszéd-tesztekkel.",
+    buttonLabel: "Részletek >"
   }
 ];
 
