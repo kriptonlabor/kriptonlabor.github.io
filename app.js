@@ -1,15 +1,81 @@
 const projects = [
   {
-    title: "GWENT: The Witcher Card Game",
+    title: "Alien: Isolation",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 99,
+    cover: "./assets/covers/alien-isolation.jpg",
+    description: "Teljes magyar AI szinkron végső tesztelése: 2 179 magyar hangsor, 11 szinkronizált átvezető videó és 156 magyar felirat.",
+    buttonLabel: "Hamarosan >"
+  },
+  {
+    title: "Mafia: The Old Country",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 60,
+    cover: "./assets/covers/mafia-the-old-country.jpg",
+    description: "Folyamatban lévő magyar AI szinkronprojekt az 1900-as évek Szicíliájának maffiatörténetéhez.",
+    buttonLabel: "Készül >"
+  },
+  {
+    title: "PRAGMATA",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 60,
+    cover: "./assets/covers/pragmata.jpg",
+    description: "Folyamatban lévő magyar AI szinkronprojekt a Capcom sci-fi akció-kalandjátékához.",
+    buttonLabel: "Készül >"
+  },
+  {
+    title: "Red Dead Redemption 2",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 15,
+    cover: "./assets/covers/red-dead-redemption-2.jpg",
+    description: "Előkészítés és munka alatt álló magyar AI szinkronprojekt karakterhű vadnyugati hangokkal.",
+    buttonLabel: "Készül >"
+  },
+  {
+    title: "Resident Evil Requiem",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
     released: true,
-    statusLabel: "• Megjelent",
+    statusLabel: "• Elkészült v1.1",
     progress: 100,
-    cover: "./assets/covers/gwent.jpg",
-    description: "Teljes magyar AI szinkroncsomag telepítővel és karakterhű hangprofilokkal.",
-    githubUrl: "https://github.com/kriptonlabor/GWENT-Hungarian-AI-Dubbing/raw/main/GWENT_1.1_Nexus_forraskod_es_build.zip",
-    buttonLabel: "Letöltés >"
+    cover: "./assets/covers/resident-evil-requiem.jpg",
+    description: "Teljes magyar szinkron v1.1 telepítővel: mind az 52 történeti jelenet és a játékmenet-beszólások (1 058 magyar szinkronsor).",
+    githubUrl: "https://github.com/kriptonlabor/RE-Requiem-Magyar-Szinkron/releases/download/v1.1/Resident_Evil_Requiem_Magyar_Szinkron_v1.1_KriptonLabor.zip",
+    buttonLabel: "Letöltés v1.1 >"
+  },
+  {
+    title: "Baldur's Gate 3",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 35,
+    cover: "./assets/covers/bg3.jpg",
+    description: "Előkészítés alatt álló magyar AI szinkronprojekt karakterhű hangprofilokkal és párbeszéd-tesztekkel.",
+    buttonLabel: "Részletek >"
+  },
+  {
+    title: "Grand Theft Auto VI",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 10,
+    cover: "./assets/covers/gta-vi.jpg",
+    description: "Előkészítés alatt álló magyar AI szinkron projekt előzetes és párbeszéd-tesztekkel.",
+    buttonLabel: "Részletek >"
   },
   {
     title: "Merry Nightmares",
@@ -24,38 +90,16 @@ const projects = [
     buttonLabel: "Letöltés >"
   },
   {
-    title: "Grand Theft Auto VI",
-    category: "ai-szinkron",
-    categoryLabel: "AI Szinkron",
-    released: false,
-    statusLabel: "• Készül",
-    progress: 10,
-    cover: "./assets/covers/gta-vi.jpg",
-    description: "Előkészítés alatt álló magyar AI szinkron projekt előzetes és párbeszéd-tesztekkel.",
-    buttonLabel: "Részletek >"
-  },
-  {
-    title: "Resident Evil Requiem",
+    title: "GWENT: The Witcher Card Game",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
     released: true,
-    statusLabel: "• Elkészült v1.0",
+    statusLabel: "• Megjelent",
     progress: 100,
-    cover: "./assets/covers/resident-evil-requiem.jpg",
-    description: "Teljes magyar szinkron v1.0 telepítővel: mind az 52 történeti jelenet és a játékmenet-beszólások (1 058 magyar szinkronsor).",
-    githubUrl: "https://github.com/kriptonlabor/RE-Requiem-Magyar-Szinkron/releases/download/v1.0/Resident_Evil_Requiem_Magyar_Szinkron_v1.0_KriptonLabor.zip",
-    buttonLabel: "Letöltés v1.0 >"
-  },
-  {
-    title: "Baldur's Gate 3",
-    category: "ai-szinkron",
-    categoryLabel: "AI Szinkron",
-    released: false,
-    statusLabel: "• Készül",
-    progress: 35,
-    cover: "./assets/covers/bg3.jpg",
-    description: "Előkészítés alatt álló magyar AI szinkronprojekt karakterhű hangprofilokkal és párbeszéd-tesztekkel.",
-    buttonLabel: "Részletek >"
+    cover: "./assets/covers/gwent.jpg",
+    description: "Teljes magyar AI szinkroncsomag telepítővel és karakterhű hangprofilokkal.",
+    githubUrl: "https://github.com/kriptonlabor/GWENT-Hungarian-AI-Dubbing/raw/main/GWENT_1.1_Nexus_forraskod_es_build.zip",
+    buttonLabel: "Letöltés >"
   }
 ];
 
