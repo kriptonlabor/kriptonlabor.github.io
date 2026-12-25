@@ -1,5 +1,17 @@
 const projects = [
   {
+    title: "Scawy Game + DLC",
+    category: "magyar-felirat",
+    categoryLabel: "100% Felirat",
+    released: true,
+    statusLabel: "• Elkészült v1.1",
+    progress: 100,
+    cover: "./assets/covers/scawy-game.jpg",
+    description: "Teljes magyarítás 1–2 kattintásos telepítővel: alapjáték + főmenü (1 169 sor), Christmas DLC (1 361 sor), Clawd UI és 20 átrajzolt textúra.",
+    githubUrl: "https://github.com/kriptonlabor/scawy-game-magyaritas/releases/download/v1.1/Scawy_Game_Magyaritas_v1.1_KriptonLabor.zip",
+    buttonLabel: "Letöltés v1.1 >"
+  },
+  {
     title: "Alien: Isolation",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
