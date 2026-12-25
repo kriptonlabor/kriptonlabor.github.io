@@ -1,5 +1,9 @@
+const THANKS_NAMESPACE = "kriptonlabor-koszonom-8f42";
+const THANKS_STORAGE_KEY = "kriptonlabor_thanked_v1";
+
 const projects = [
   {
+    id: "scawy-game",
     title: "Scawy Game + DLC",
     category: "magyar-felirat",
     categoryLabel: "100% Felirat",
@@ -12,6 +16,7 @@ const projects = [
     buttonLabel: "Letöltés v1.1 >"
   },
   {
+    id: "alien-isolation",
     title: "Alien: Isolation",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
@@ -23,6 +28,7 @@ const projects = [
     buttonLabel: "Hamarosan >"
   },
   {
+    id: "mafia-the-old-country",
     title: "Mafia: The Old Country",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
@@ -34,6 +40,7 @@ const projects = [
     buttonLabel: "Készül >"
   },
   {
+    id: "pragmata",
     title: "PRAGMATA",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
@@ -45,6 +52,7 @@ const projects = [
     buttonLabel: "Készül >"
   },
   {
+    id: "red-dead-redemption-2",
     title: "Red Dead Redemption 2",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
@@ -56,6 +64,7 @@ const projects = [
     buttonLabel: "Készül >"
   },
   {
+    id: "resident-evil-requiem",
     title: "Resident Evil Requiem",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
@@ -68,6 +77,7 @@ const projects = [
     buttonLabel: "Letöltés v1.1 >"
   },
   {
+    id: "bg3",
     title: "Baldur's Gate 3",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
@@ -79,6 +89,7 @@ const projects = [
     buttonLabel: "Részletek >"
   },
   {
+    id: "gta-vi",
     title: "Grand Theft Auto VI",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
@@ -90,6 +101,7 @@ const projects = [
     buttonLabel: "Részletek >"
   },
   {
+    id: "merry-nightmares",
     title: "Merry Nightmares",
     category: "magyar-felirat",
     categoryLabel: "Magyar felirat",
@@ -102,6 +114,7 @@ const projects = [
     buttonLabel: "Letöltés >"
   },
   {
+    id: "gwent",
     title: "GWENT: The Witcher Card Game",
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
@@ -114,6 +127,35 @@ const projects = [
     buttonLabel: "Letöltés >"
   }
 ];
+
+function getThankedSet() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(THANKS_STORAGE_KEY) || "[]"));
+  } catch {
+    return new Set();
+  }
+}
+
+function saveThankedSet(set) {
+  try {
+    localStorage.setItem(THANKS_STORAGE_KEY, JSON.stringify([...set]));
+  } catch {}
+}
+
+function sendThanks(gameId, btn) {
+  const thanked = getThankedSet();
+  if (thanked.has(gameId)) return;
+  thanked.add(gameId);
+  saveThankedSet(thanked);
+  btn.disabled = true;
+  btn.classList.add("thanked", "pop");
+  btn.innerHTML = "✓ Köszönjük!";
+  fetch(`https://abacus.jasoncameron.dev/hit/${THANKS_NAMESPACE}/${encodeURIComponent(gameId)}`, {
+    method: "GET",
+    mode: "cors",
+    cache: "no-store"
+  }).catch(() => {});
+}
 
 const grid = document.getElementById("projects-grid");
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -130,9 +172,11 @@ function renderProjects() {
     return matchesFilter && matchesSearch;
   });
 
+  const thankedSet = getThankedSet();
   grid.innerHTML = filtered.map((p) => {
     const badgeClass = p.category === "ai-szinkron" ? "badge-dub" : "badge-sub";
     const statusClass = p.released ? "status-released" : "status-wip";
+    const isThanked = thankedSet.has(p.id);
     return `
       <article class="project-card">
         <img src="${p.cover}" alt="${p.title} borítókép" class="card-cover" />
@@ -154,13 +198,20 @@ function renderProjects() {
               <div class="progress-fill" style="width: ${p.progress}%"></div>
             </div>
           </div>
-          ${p.githubUrl
-            ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-full">${p.buttonLabel}</a>`
-            : `<button type="button" class="btn btn-dark btn-full" disabled>${p.buttonLabel}</button>`}
+          <div class="card-actions">
+            ${p.githubUrl
+              ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-full">${p.buttonLabel}</a>`
+              : `<button type="button" class="btn btn-dark btn-full" disabled>${p.buttonLabel}</button>`}
+            <button type="button" class="btn-thanks${isThanked ? " thanked" : ""}" data-thanks-id="${p.id}"${isThanked ? " disabled" : ""}>${isThanked ? "✓ Köszönjük!" : "❤️ Köszönöm"}</button>
+          </div>
         </div>
       </article>
     `;
   }).join("");
+
+  grid.querySelectorAll(".btn-thanks").forEach((btn) => {
+    btn.addEventListener("click", () => sendThanks(btn.dataset.thanksId, btn));
+  });
 
   attachCardTilt();
 }
