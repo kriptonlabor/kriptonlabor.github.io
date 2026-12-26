@@ -4,6 +4,19 @@ const THANKS_STORAGE_KEY = "kriptonlabor_thanked_v1";
 
 const projects = [
   {
+    id: "open-up-its-me",
+    title: "OPEN UP! IT'S ME",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron + Felirat",
+    released: true,
+    statusLabel: "• Elkészült v1.0",
+    progress: 100,
+    cover: "./assets/covers/open-up-its-me.jpg",
+    description: "100% teljes magyar szinkron és felirat UE 5.6 ~mods telepítővel: mind a 158/158 hangsor (Szása, Anya, Dima, szomszédok, szellemek), 1 280 feliratsor, magyarított papírok és ő/ű betűkészlet!",
+    githubUrl: "https://github.com/kriptonlabor/open-up-its-me-magyaritas/releases/download/v1.0/OPEN_UP_ITS_ME_Magyar_Szinkron_v1.0_KriptonLabor.zip",
+    buttonLabel: "Letöltés v1.0 >"
+  },
+  {
     id: "the-real-guest",
     title: "The Real Guest",
     category: "magyar-felirat",
