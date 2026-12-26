@@ -1,4 +1,5 @@
-const THANKS_NAMESPACE = "kriptonlabor-koszonom-8f42";
+const THANKS_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfj1w_-d_WJs-gxS3B3Rm17sjOA7IMH_ItyHSzsUZ3SgdsNgA/formResponse";
+const THANKS_FORM_ENTRY = "entry.192099269";
 const THANKS_STORAGE_KEY = "kriptonlabor_thanked_v1";
 
 const projects = [
@@ -145,15 +146,19 @@ function saveThankedSet(set) {
 function sendThanks(gameId, btn) {
   const thanked = getThankedSet();
   if (thanked.has(gameId)) return;
+  const proj = projects.find((p) => p.id === gameId);
+  const label = proj ? proj.title : gameId;
   thanked.add(gameId);
   saveThankedSet(thanked);
   btn.disabled = true;
   btn.classList.add("thanked", "pop");
   btn.innerHTML = "✓ Köszönjük!";
-  fetch(`https://abacus.jasoncameron.dev/hit/${THANKS_NAMESPACE}/${encodeURIComponent(gameId)}`, {
-    method: "GET",
-    mode: "cors",
-    cache: "no-store"
+  const body = new URLSearchParams();
+  body.append(THANKS_FORM_ENTRY, label);
+  fetch(THANKS_FORM_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body
   }).catch(() => {});
 }
 
