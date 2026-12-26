@@ -4,6 +4,19 @@ const THANKS_STORAGE_KEY = "kriptonlabor_thanked_v1";
 
 const projects = [
   {
+    id: "the-real-guest",
+    title: "The Real Guest",
+    category: "magyar-felirat",
+    categoryLabel: "100% Felirat",
+    released: true,
+    statusLabel: "• Elkészült v1.0",
+    progress: 100,
+    cover: "./assets/covers/the-real-guest.jpg",
+    description: "Teljes magyarítás UE 5.7 ~mods telepítővel: főmenü, szabályzat, igazolványok, számítógép, minden párbeszéd és befejezés (1 720 sor), magyarított jegyzetkép és teljes ő/ű betűkészlet!",
+    githubUrl: "https://github.com/kriptonlabor/the-real-guest-magyaritas/releases/download/v1.0/The_Real_Guest_Magyaritas_v1.0_KriptonLabor.zip",
+    buttonLabel: "Letöltés v1.0 >"
+  },
+  {
     id: "scawy-game",
     title: "Scawy Game + DLC",
     category: "magyar-felirat",
