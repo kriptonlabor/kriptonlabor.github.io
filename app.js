@@ -35,12 +35,12 @@ const projects = [
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
     released: true,
-    statusLabel: "• Elkészült v2.0",
+    statusLabel: "• Elkészült v2.1",
     progress: 100,
     cover: "./assets/covers/alien-isolation.jpg",
-    description: "100% teljes magyar szinkron és felirat v2.0 telepítővel: 2 179 hangsor, 11 htdemucs 5.1 átvezető videó, és mind a 64 szövegfájl (menük, papírok, terminálok, naplók, 13 564 sor)!",
-    githubUrl: "https://github.com/kriptonlabor/alien-isolation-magyar-szinkron/releases/download/v2.0/Alien_Isolation_Magyar_Szinkron_v2.0_KriptonLabor.zip",
-    buttonLabel: "Letöltés v2.0 >"
+    description: "100% teljes magyar szinkron és felirat v2.1 telepítővel: 2 179 hangsor, 11 htdemucs 5.1 átvezető videó (28 ÚJ élő Applio RVC v2 Ripley felvétellel!), és mind a 64 szövegfájl (13 564 sor)!",
+    githubUrl: "https://github.com/kriptonlabor/alien-isolation-magyar-szinkron/releases/download/v2.1/Alien_Isolation_Magyar_Szinkron_v2.1_KriptonLabor.zip",
+    buttonLabel: "Letöltés v2.1 >"
   },
   {
     id: "mafia-the-old-country",
