@@ -53,7 +53,7 @@
     <section class="stats-bar" aria-label="Katalógus statisztikák">
       <div class="container stats-bar-grid">
         <div class="stat-bar-item">
-          <span class="stat-bar-value">12</span>
+          <span class="stat-bar-value">13</span>
           <span class="stat-bar-label">Projekt a katalógusban</span>
         </div>
         <div class="stat-bar-item">
@@ -84,7 +84,42 @@
           </div>
         </div>
 
-        <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+        <div id="catalog-groups" class="catalog-groups" aria-live="polite">
+          <div id="group-workshop" class="catalog-group">
+            <div class="group-head">
+              <div class="group-title-wrap">
+                <span class="group-dot dot-workshop" aria-hidden="true"></span>
+                <h3 class="group-title">Éppen a műhelyben</h3>
+              </div>
+              <span class="group-count" id="count-workshop"></span>
+            </div>
+            <div id="grid-workshop" class="projects-grid"></div>
+          </div>
+
+          <div id="group-released" class="catalog-group">
+            <div class="group-head">
+              <div class="group-title-wrap">
+                <span class="group-dot dot-released" aria-hidden="true"></span>
+                <h3 class="group-title">Elérhető letöltések</h3>
+              </div>
+              <span class="group-count" id="count-released"></span>
+            </div>
+            <div id="grid-released" class="projects-grid"></div>
+          </div>
+
+          <div id="group-planned" class="catalog-group">
+            <div class="group-head">
+              <div class="group-title-wrap">
+                <span class="group-dot dot-planned" aria-hidden="true"></span>
+                <h3 class="group-title">Tervezett / Várólistás projektek</h3>
+              </div>
+              <span class="group-count" id="count-planned"></span>
+            </div>
+            <div id="grid-planned" class="projects-grid"></div>
+          </div>
+
+          <p id="no-results" class="no-results" hidden>Nincs találat a megadott szűrőre vagy keresésre.</p>
+        </div>
       </div>
     </section>
 

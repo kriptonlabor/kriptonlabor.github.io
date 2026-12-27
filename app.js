@@ -4,6 +4,20 @@ const THANKS_STORAGE_KEY = "kriptonlabor_thanked_v1";
 
 const projects = [
   {
+    id: "cronos-the-new-dawn",
+    title: "Cronos: The New Dawn",
+    category: "ai-szinkron",
+    categories: ["ai-szinkron", "magyar-felirat"],
+    categoryLabel: "AI Szinkron + Magyar felirat",
+    section: "workshop",
+    released: false,
+    statusLabel: "• Hamarosan",
+    progress: 10,
+    cover: "./assets/covers/cronos-the-new-dawn.jpg",
+    description: "Teljes magyar AI szinkron és lektorált magyar felirat készül a Bloober Team sötét sci-fi túlélőhorrorjához.",
+    buttonLabel: "Hamarosan"
+  },
+  {
     id: "open-up-its-me",
     title: "OPEN UP! IT'S ME",
     category: "ai-szinkron",
@@ -189,59 +203,97 @@ function sendThanks(gameId, btn) {
   }).catch(() => {});
 }
 
-const grid = document.getElementById("projects-grid");
+const groupConfig = [
+  { key: "workshop", groupEl: document.getElementById("group-workshop"), gridEl: document.getElementById("grid-workshop"), countEl: document.getElementById("count-workshop") },
+  { key: "released", groupEl: document.getElementById("group-released"), gridEl: document.getElementById("grid-released"), countEl: document.getElementById("count-released") },
+  { key: "planned", groupEl: document.getElementById("group-planned"), gridEl: document.getElementById("grid-planned"), countEl: document.getElementById("count-planned") }
+];
+const noResultsEl = document.getElementById("no-results");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const searchInput = document.getElementById("game-search");
 
 let activeFilter = "all";
 let searchQuery = "";
 
+function getProjectSection(p) {
+  if (p.section) return p.section;
+  if (p.released && p.githubUrl) return "released";
+  return "planned";
+}
+
+function matchesFilter(p) {
+  if (activeFilter === "all") return true;
+  if (Array.isArray(p.categories)) return p.categories.includes(activeFilter);
+  return p.category === activeFilter;
+}
+
+function renderCard(p, thankedSet) {
+  const badgeClass = p.category === "ai-szinkron" ? "badge-dub" : "badge-sub";
+  const statusClass = p.released ? "status-released" : "status-wip";
+  const isThanked = thankedSet.has(p.id);
+  return `
+    <article class="project-card">
+      <img src="${p.cover}" alt="${p.title} borítókép" class="card-cover" />
+      <div class="card-body">
+        <div>
+          <div class="card-top">
+            <span class="badge ${badgeClass}">${p.categoryLabel}</span>
+            <span class="status-badge ${statusClass}">${p.statusLabel}</span>
+          </div>
+          <h3>${p.title}</h3>
+          <p>${p.description}</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>Készültség</span>
+            <span>${p.progress}%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${p.progress}%"></div>
+          </div>
+        </div>
+        <div class="card-actions">
+          ${p.githubUrl
+            ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-full">${p.buttonLabel}</a>`
+            : `<button type="button" class="btn btn-dark btn-full" disabled>${p.buttonLabel}</button>`}
+          <button type="button" class="btn-thanks${isThanked ? " thanked" : ""}" data-thanks-id="${p.id}"${isThanked ? " disabled" : ""}>${isThanked ? "✓ Köszönjük!" : "❤️ Köszönöm"}</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
 function renderProjects() {
   const q = searchQuery.trim().toLowerCase();
   const filtered = projects.filter((p) => {
-    const matchesFilter = activeFilter === "all" || p.category === activeFilter;
-    const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
-    return matchesFilter && matchesSearch;
+    const okFilter = matchesFilter(p);
+    const okSearch = !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.categoryLabel.toLowerCase().includes(q);
+    return okFilter && okSearch;
   });
 
   const thankedSet = getThankedSet();
-  grid.innerHTML = filtered.map((p) => {
-    const badgeClass = p.category === "ai-szinkron" ? "badge-dub" : "badge-sub";
-    const statusClass = p.released ? "status-released" : "status-wip";
-    const isThanked = thankedSet.has(p.id);
-    return `
-      <article class="project-card">
-        <img src="${p.cover}" alt="${p.title} borítókép" class="card-cover" />
-        <div class="card-body">
-          <div>
-            <div class="card-top">
-              <span class="badge ${badgeClass}">${p.categoryLabel}</span>
-              <span class="status-badge ${statusClass}">${p.statusLabel}</span>
-            </div>
-            <h3>${p.title}</h3>
-            <p>${p.description}</p>
-          </div>
-          <div class="progress-wrap">
-            <div class="progress-head">
-              <span>Készültség</span>
-              <span>${p.progress}%</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width: ${p.progress}%"></div>
-            </div>
-          </div>
-          <div class="card-actions">
-            ${p.githubUrl
-              ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-full">${p.buttonLabel}</a>`
-              : `<button type="button" class="btn btn-dark btn-full" disabled>${p.buttonLabel}</button>`}
-            <button type="button" class="btn-thanks${isThanked ? " thanked" : ""}" data-thanks-id="${p.id}"${isThanked ? " disabled" : ""}>${isThanked ? "✓ Köszönjük!" : "❤️ Köszönöm"}</button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
+  let totalVisible = 0;
 
-  grid.querySelectorAll(".btn-thanks").forEach((btn) => {
+  groupConfig.forEach(({ key, groupEl, gridEl, countEl }) => {
+    if (!groupEl || !gridEl) return;
+    const items = filtered.filter((p) => getProjectSection(p) === key);
+    if (items.length === 0) {
+      groupEl.style.display = "none";
+      gridEl.innerHTML = "";
+      if (countEl) countEl.textContent = "0 db";
+    } else {
+      groupEl.style.display = "";
+      gridEl.innerHTML = items.map((p) => renderCard(p, thankedSet)).join("");
+      if (countEl) countEl.textContent = `${items.length} projekt`;
+      totalVisible += items.length;
+    }
+  });
+
+  if (noResultsEl) {
+    noResultsEl.hidden = totalVisible > 0;
+  }
+
+  document.querySelectorAll(".btn-thanks").forEach((btn) => {
     btn.addEventListener("click", () => sendThanks(btn.dataset.thanksId, btn));
   });
 
