@@ -256,7 +256,10 @@ function renderCard(p, thankedSet) {
           ${p.githubUrl
             ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-full">${p.buttonLabel}</a>`
             : `<button type="button" class="btn btn-dark btn-full" disabled>${p.buttonLabel}</button>`}
-          <button type="button" class="btn-thanks${isThanked ? " thanked" : ""}" data-thanks-id="${p.id}"${isThanked ? " disabled" : ""}>${isThanked ? "✓ Köszönjük!" : "❤️ Köszönöm"}</button>
+          <div class="card-actions-row">
+            <a href="https://ko-fi.com/kriptonlabor" target="_blank" rel="noopener noreferrer" class="btn-kofi-card">❤️ Támogatás</a>
+            <button type="button" class="btn-thanks${isThanked ? " thanked" : ""}" data-thanks-id="${p.id}"${isThanked ? " disabled" : ""}>${isThanked ? "✓ Köszönjük!" : "👍 Köszönöm"}</button>
+          </div>
         </div>
       </div>
     </article>
