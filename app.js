@@ -12,7 +12,7 @@ const projects = [
     section: "workshop",
     released: false,
     statusLabel: "• Hamarosan",
-    progress: 10,
+    progress: 95,
     cover: "./assets/covers/cronos-the-new-dawn.jpg",
     description: "Teljes magyar AI szinkron és lektorált magyar felirat készül a Bloober Team sötét sci-fi túlélőhorrorjához.",
     buttonLabel: "Hamarosan"
