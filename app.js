@@ -26,7 +26,7 @@ const projects = [
     statusLabel: "• Elkészült v1.0",
     progress: 100,
     cover: "./assets/covers/open-up-its-me.jpg",
-    description: "100% teljes magyar szinkron és felirat UE 5.6 ~mods telepítővel: mind a 158/158 hangsor (Szása, Anya, Dima, szomszédok, szellemek), 1 280 feliratsor, magyarított papírok és ő/ű betűkészlet!",
+    description: "100% teljes magyar szinkron és felirat telepítővel: mind a 158/158 hangsor (Szása, Anya, Dima, szomszédok, szellemek), 1 280 feliratsor, magyarított papírok és teljes ő/ű betűkészlet!",
     githubUrl: "https://github.com/kriptonlabor/open-up-its-me-magyaritas/releases/download/v1.0/OPEN_UP_ITS_ME_Magyar_Szinkron_v1.0_KriptonLabor.zip",
     buttonLabel: "Letöltés v1.0 >"
   },
@@ -39,7 +39,7 @@ const projects = [
     statusLabel: "• Elkészült v1.0",
     progress: 100,
     cover: "./assets/covers/the-real-guest.jpg",
-    description: "Teljes magyarítás UE 5.7 ~mods telepítővel: főmenü, szabályzat, igazolványok, számítógép, minden párbeszéd és befejezés (1 720 sor), magyarított jegyzetkép és teljes ő/ű betűkészlet!",
+    description: "Teljes magyarítás telepítővel: főmenü, szabályzat, igazolványok, számítógép, minden párbeszéd és befejezés (1 720 sor), magyarított jegyzetkép és teljes ő/ű betűkészlet!",
     githubUrl: "https://github.com/kriptonlabor/the-real-guest-magyaritas/releases/download/v1.0/The_Real_Guest_Magyaritas_v1.0_KriptonLabor.zip",
     buttonLabel: "Letöltés v1.0 >"
   },
@@ -52,7 +52,7 @@ const projects = [
     statusLabel: "• Elkészült v1.1",
     progress: 100,
     cover: "./assets/covers/scawy-game.jpg",
-    description: "Teljes magyarítás 1–2 kattintásos telepítővel: alapjáték + főmenü (1 169 sor), Christmas DLC (1 361 sor), Clawd UI és 20 átrajzolt textúra.",
+    description: "Teljes magyarítás 1–2 kattintásos telepítővel: alapjáték + főmenü (1 169 sor), Christmas DLC (1 361 sor), magyarított kezelőfelület és 20 átrajzolt textúra.",
     githubUrl: "https://github.com/kriptonlabor/scawy-game-magyaritas/releases/download/v1.1/Scawy_Game_Magyaritas_v1.1_KriptonLabor.zip",
     buttonLabel: "Letöltés v1.1 >"
   },
@@ -62,12 +62,12 @@ const projects = [
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
     released: true,
-    statusLabel: "• Elkészült v2.1",
+    statusLabel: "• Elkészült v2.2",
     progress: 100,
     cover: "./assets/covers/alien-isolation.jpg",
-    description: "100% teljes magyar szinkron és felirat v2.1 telepítővel: 2 179 hangsor, 11 htdemucs 5.1 átvezető videó (28 ÚJ élő Applio RVC v2 Ripley felvétellel!), és mind a 64 szövegfájl (13 564 sor)!",
-    githubUrl: "https://github.com/kriptonlabor/alien-isolation-magyar-szinkron/releases/download/v2.1/Alien_Isolation_Magyar_Szinkron_v2.1_KriptonLabor.zip",
-    buttonLabel: "Letöltés v2.1 >"
+    description: "100% teljes magyar szinkron és felirat v2.2 telepítővel: 2 179 karakterhű magyar hang (új, felfrissített főszereplő-, Samuels- és Axel-szinkronnal), mind a 11 átvezető videó 5.1-es térhangzással, teljes magyar felirat (13 564 sor) és ő/ű betűkészlet!",
+    githubUrl: "https://github.com/kriptonlabor/alien-isolation-magyar-szinkron/releases/download/v2.2/Alien_Isolation_Magyar_Szinkron_v2.2_KriptonLabor.zip",
+    buttonLabel: "Letöltés v2.2 >"
   },
   {
     id: "mafia-the-old-country",
