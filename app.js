@@ -12,7 +12,7 @@ const projects = [
     section: "workshop",
     released: false,
     statusLabel: "• Készül",
-    progress: 80,
+    progress: 99,
     cover: "./assets/covers/phantom-blade-zero.jpg",
     description: "Folyamatban lévő magyar AI szinkron és teljes magyar felirat a sötét wuxia akció-RPG-hez (több mint 5 000 dialógussor, fejezetek és menük).",
     buttonLabel: "Készül >"
