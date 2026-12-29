@@ -4,6 +4,20 @@ const THANKS_STORAGE_KEY = "kriptonlabor_thanked_v1";
 
 const projects = [
   {
+    id: "phantom-blade-zero",
+    title: "Phantom Blade Zero",
+    category: "ai-szinkron",
+    categories: ["ai-szinkron", "magyar-felirat"],
+    categoryLabel: "AI Szinkron + Magyar felirat",
+    section: "workshop",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 80,
+    cover: "./assets/covers/phantom-blade-zero.jpg",
+    description: "Folyamatban lévő magyar AI szinkron és teljes magyar felirat a sötét wuxia akció-RPG-hez (több mint 5 000 dialógussor, fejezetek és menük).",
+    buttonLabel: "Készül >"
+  },
+  {
     id: "cronos-the-new-dawn",
     title: "Cronos: The New Dawn",
     category: "ai-szinkron",
@@ -88,7 +102,7 @@ const projects = [
     categoryLabel: "AI Szinkron",
     released: false,
     statusLabel: "• Készül",
-    progress: 60,
+    progress: 90,
     cover: "./assets/covers/pragmata.jpg",
     description: "Folyamatban lévő magyar AI szinkronprojekt a Capcom sci-fi akció-kalandjátékához.",
     buttonLabel: "Készül >"
