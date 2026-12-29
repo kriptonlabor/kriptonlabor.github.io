@@ -30,7 +30,7 @@ body {
 }
 
 .container {
-  width: min(1360px, 92%);
+  width: min(1520px, 92%);
   margin: 0 auto;
 }
 
@@ -112,13 +112,13 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  padding: 0.52rem 0.65rem;
+  gap: 0.3rem;
+  padding: 0.5rem 0.45rem;
   border-radius: 10px;
   background: rgba(255, 94, 91, 0.12);
   color: #ffd5d4;
   border: 1px solid rgba(255, 94, 91, 0.42);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -550,7 +550,20 @@ body {
 /* Cards */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#grid-released,
+#grid-planned {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#grid-workshop {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -562,10 +575,8 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+  height: 100%;
+  transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .project-card::after {
@@ -576,23 +587,57 @@ body {
   opacity: 0;
   background: radial-gradient(
     circle at var(--glare-x, 50%) var(--glare-y, 50%),
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(245, 158, 11, 0.08) 28%,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(245, 158, 11, 0.05) 30%,
     transparent 62%
   );
-  transition: opacity 0.22s ease;
+  transition: opacity 0.25s ease;
 }
 
 .project-card:hover {
-  border-color: rgba(239, 68, 68, 0.65);
+  transform: translateY(-4px);
+  border-color: rgba(239, 68, 68, 0.55);
   box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.55),
-    0 0 24px rgba(239, 68, 68, 0.28),
-    0 0 12px rgba(245, 158, 11, 0.18);
+    0 14px 32px rgba(0, 0, 0, 0.48),
+    0 0 18px rgba(239, 68, 68, 0.18),
+    0 0 8px rgba(245, 158, 11, 0.12);
 }
 
 .project-card:hover::after {
   opacity: 1;
+}
+
+/* Featured horizontal cards for "Éppen a műhelyben" */
+.project-card--featured {
+  display: grid;
+  grid-template-columns: minmax(220px, 44%) minmax(0, 1fr);
+  align-items: stretch;
+  border-color: rgba(245, 158, 11, 0.28);
+  background: linear-gradient(135deg, #161b29 0%, #121621 100%);
+}
+
+.project-card--featured:hover {
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.52),
+    0 0 22px rgba(245, 158, 11, 0.18);
+}
+
+.project-card--featured .card-cover {
+  width: 100%;
+  height: 100%;
+  min-height: 230px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.project-card--featured .card-body {
+  padding: 1.35rem 1.45rem;
+  gap: 1rem;
+}
+
+.project-card--featured h3 {
+  font-size: 1.38rem;
 }
 
 .card-cover {
@@ -604,12 +649,24 @@ body {
 }
 
 .card-body {
-  padding: 1.25rem 1.35rem 1.35rem;
+  padding: 1.05rem 1.1rem 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.85rem;
   flex: 1;
-  justify-content: space-between;
+}
+
+.card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
 }
 
 .status-badge {
@@ -674,15 +731,16 @@ body {
   background: rgba(255, 255, 255, 0.04);
   color: var(--muted);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 0.52rem 1rem;
+  padding: 0.5rem 0.45rem;
   border-radius: 10px;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.3rem;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -728,27 +786,63 @@ body {
   max-width: none;
 }
 
-@media (max-width: 980px) {
-  .projects-grid,
+@media (max-width: 1399px) {
+  #grid-released,
+  #grid-planned {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  #grid-workshop {
+    grid-template-columns: 1fr;
+  }
+
+  #grid-released,
+  #grid-planned,
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .stats-bar-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-card--featured {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card--featured .card-cover {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  #grid-released,
+  #grid-planned,
+  .projects-grid {
     grid-template-columns: 1fr;
   }
 }
 
 .card-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.4rem 0.55rem;
 }
 
 .badge {
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.28rem 0.65rem;
+  padding: 0.24rem 0.55rem;
   border-radius: 999px;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .badge-dub {
@@ -767,13 +861,23 @@ body {
 }
 
 .project-card h3 {
-  font-size: 1.25rem;
-  margin-bottom: 0.45rem;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  margin: 0.1rem 0 0;
 }
 
 .project-card p {
   color: #cfd7e6;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-card--featured p {
+  font-size: 0.94rem;
 }
 
 /* About */
