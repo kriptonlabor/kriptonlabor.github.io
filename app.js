@@ -220,7 +220,7 @@ function sendThanks(gameId, btn) {
   saveThankedSet(thanked);
   btn.disabled = true;
   btn.classList.add("thanked", "pop");
-  btn.innerHTML = "✓ Köszönjük!";
+  btn.innerHTML = btn.closest(".project-card--featured") ? "✓ Felírva!" : "✓ Köszönjük!";
   const body = new URLSearchParams();
   body.append(THANKS_FORM_ENTRY, label);
   fetch(THANKS_FORM_URL, {
@@ -254,15 +254,19 @@ function matchesFilter(p) {
   return p.category === activeFilter;
 }
 
-function renderCard(p, thankedSet) {
+function renderCard(p, thankedSet, sectionKey) {
   const badgeClass = p.category === "ai-szinkron" ? "badge-dub" : "badge-sub";
   const statusClass = p.released ? "status-released" : "status-wip";
   const isThanked = thankedSet.has(p.id);
+  const isFeatured = sectionKey === "workshop";
+  const actionLabel = isFeatured
+    ? (isThanked ? "✓ Felírva!" : "👀 Kíváncsi vagyok")
+    : (isThanked ? "✓ Köszönjük!" : "👍 Köszönöm");
   return `
-    <article class="project-card">
+    <article class="project-card${isFeatured ? " project-card--featured" : ""}">
       <img src="${p.cover}" alt="${p.title} borítókép" class="card-cover" />
       <div class="card-body">
-        <div>
+        <div class="card-main">
           <div class="card-top">
             <span class="badge ${badgeClass}">${p.categoryLabel}</span>
             <span class="status-badge ${statusClass}">${p.statusLabel}</span>
@@ -270,22 +274,24 @@ function renderCard(p, thankedSet) {
           <h3>${p.title}</h3>
           <p>${p.description}</p>
         </div>
-        <div class="progress-wrap">
-          <div class="progress-head">
-            <span>Készültség</span>
-            <span>${p.progress}%</span>
+        <div class="card-footer">
+          <div class="progress-wrap">
+            <div class="progress-head">
+              <span>Készültség</span>
+              <span>${p.progress}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${p.progress}%"></div>
+            </div>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width: ${p.progress}%"></div>
-          </div>
-        </div>
-        <div class="card-actions">
-          ${p.githubUrl
-            ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-full">${p.buttonLabel}</a>`
-            : `<button type="button" class="btn btn-dark btn-full" disabled>${p.buttonLabel}</button>`}
-          <div class="card-actions-row">
-            <a href="https://ko-fi.com/kriptonlabor" target="_blank" rel="noopener noreferrer" class="btn-kofi-card">❤️ Támogatás</a>
-            <button type="button" class="btn-thanks${isThanked ? " thanked" : ""}" data-thanks-id="${p.id}"${isThanked ? " disabled" : ""}>${isThanked ? "✓ Köszönjük!" : "👍 Köszönöm"}</button>
+          <div class="card-actions">
+            ${p.githubUrl
+              ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-red btn-full">${p.buttonLabel}</a>`
+              : `<button type="button" class="btn btn-dark btn-full" disabled>${p.buttonLabel}</button>`}
+            <div class="card-actions-row">
+              <a href="https://ko-fi.com/kriptonlabor" target="_blank" rel="noopener noreferrer" class="btn-kofi-card">❤️ Támogatás</a>
+              <button type="button" class="btn-thanks${isThanked ? " thanked" : ""}" data-thanks-id="${p.id}"${isThanked ? " disabled" : ""}>${actionLabel}</button>
+            </div>
           </div>
         </div>
       </div>
@@ -313,7 +319,7 @@ function renderProjects() {
       if (countEl) countEl.textContent = "0 db";
     } else {
       groupEl.style.display = "";
-      gridEl.innerHTML = items.map((p) => renderCard(p, thankedSet)).join("");
+      gridEl.innerHTML = items.map((p) => renderCard(p, thankedSet, key)).join("");
       if (countEl) countEl.textContent = `${items.length} projekt`;
       totalVisible += items.length;
     }
@@ -335,18 +341,10 @@ function attachCardTilt() {
   cards.forEach((card) => {
     card.addEventListener("mousemove", (e) => {
       const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const px = (x / rect.width) * 100;
-      const py = (y / rect.height) * 100;
-      const rotateY = ((x / rect.width) - 0.5) * 14;
-      const rotateX = ((0.5 - (y / rect.height)) * 14);
+      const px = ((e.clientX - rect.left) / rect.width) * 100;
+      const py = ((e.clientY - rect.top) / rect.height) * 100;
       card.style.setProperty("--glare-x", `${px.toFixed(1)}%`);
       card.style.setProperty("--glare-y", `${py.toFixed(1)}%`);
-      card.style.transform = `perspective(900px) translateY(-6px) scale(1.02) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-    });
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "";
     });
   });
 }
