@@ -102,7 +102,7 @@ const projects = [
     categoryLabel: "AI Szinkron",
     released: false,
     statusLabel: "• Készül",
-    progress: 90,
+    progress: 95,
     cover: "./assets/covers/pragmata.jpg",
     description: "Folyamatban lévő magyar AI szinkronprojekt a Capcom sci-fi akció-kalandjátékához.",
     buttonLabel: "Készül >"
