@@ -341,10 +341,18 @@ function attachCardTilt() {
   cards.forEach((card) => {
     card.addEventListener("mousemove", (e) => {
       const rect = card.getBoundingClientRect();
-      const px = ((e.clientX - rect.left) / rect.width) * 100;
-      const py = ((e.clientY - rect.top) / rect.height) * 100;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+      const rotateY = ((x / rect.width) - 0.5) * 14;
+      const rotateX = ((0.5 - (y / rect.height)) * 14);
       card.style.setProperty("--glare-x", `${px.toFixed(1)}%`);
       card.style.setProperty("--glare-y", `${py.toFixed(1)}%`);
+      card.style.transform = `perspective(900px) translateY(-6px) scale(1.02) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
     });
   });
 }
