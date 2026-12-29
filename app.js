@@ -62,12 +62,12 @@ const projects = [
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
     released: true,
-    statusLabel: "• Elkészült v2.2",
+    statusLabel: "• Elkészült v2.3",
     progress: 100,
     cover: "./assets/covers/alien-isolation.jpg",
-    description: "100% teljes magyar szinkron és felirat v2.2 telepítővel: 2 179 karakterhű magyar hang (új, felfrissített főszereplő-, Samuels- és Axel-szinkronnal), mind a 11 átvezető videó 5.1-es térhangzással, teljes magyar felirat (13 564 sor) és ő/ű betűkészlet!",
-    githubUrl: "https://github.com/kriptonlabor/alien-isolation-magyar-szinkron/releases/download/v2.2/Alien_Isolation_Magyar_Szinkron_v2.2_KriptonLabor.zip",
-    buttonLabel: "Letöltés v2.2 >"
+    description: "100% teljes magyar szinkron és felirat v2.3 telepítővel: 2 182 magyar hang (új, RE-referenciás és időzítés-pontos háttérszereplőkkel, kalibrált Working Joe / Ricardo / Marlow / Verlaine / Samuels hangokkal, érintetlen Ripley-, Axel- és Taylor-szinkronnal), mind a 11 átvezető videó 5.1-es térhangzással, teljes magyar felirat (13 564 sor) és ő/ű betűkészlet!",
+    githubUrl: "https://github.com/kriptonlabor/alien-isolation-magyar-szinkron/releases/download/v2.3/Alien_Isolation_Magyar_Szinkron_v2.3_KriptonLabor.zip",
+    buttonLabel: "Letöltés v2.3 >"
   },
   {
     id: "mafia-the-old-country",
