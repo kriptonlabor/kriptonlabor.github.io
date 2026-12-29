@@ -108,6 +108,19 @@ const projects = [
     buttonLabel: "Készül >"
   },
   {
+    id: "the-last-of-us-part-1",
+    title: "The Last of Us Part I",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    section: "workshop",
+    released: false,
+    statusLabel: "• Készül",
+    progress: 15,
+    cover: "./assets/covers/the-last-of-us-part-1.jpg",
+    description: "Előkészítés és munka alatt álló magyar AI szinkronprojekt Joel és Ellie történetéhez.",
+    buttonLabel: "Készül >"
+  },
+  {
     id: "red-dead-redemption-2",
     title: "Red Dead Redemption 2",
     category: "ai-szinkron",
