@@ -9,13 +9,13 @@ const projects = [
     category: "ai-szinkron",
     categories: ["ai-szinkron", "magyar-felirat"],
     categoryLabel: "AI Szinkron + Magyar felirat",
-    section: "workshop",
-    released: false,
-    statusLabel: "• Hamarosan",
-    progress: 95,
+    released: true,
+    statusLabel: "• Elkészült v1.0",
+    progress: 100,
     cover: "./assets/covers/cronos-the-new-dawn.jpg",
-    description: "Teljes magyar AI szinkron és lektorált magyar felirat készül a Bloober Team sötét sci-fi túlélőhorrorjához.",
-    buttonLabel: "Hamarosan"
+    description: "Teljes magyar szinkron, felirat és magyarított textúrák: 3 310 magyar hang (Traveler sisak-effekttel, kísérteties szellem-effektekkel, 12 pótolt főszereplő-sorral és ellenőrzött időzítésekkel), 100% magyar menü/felirat és magyarított textúrák!",
+    githubUrl: "https://github.com/kriptonlabor/cronos-the-new-dawn-magyar-szinkron/releases/download/v1.0/Cronos_The_New_Dawn_Magyar_Szinkron_v1.0_KriptonLabor.zip",
+    buttonLabel: "Letöltés v1.0 >"
   },
   {
     id: "open-up-its-me",
