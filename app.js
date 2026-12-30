@@ -138,12 +138,12 @@ const projects = [
     category: "ai-szinkron",
     categoryLabel: "AI Szinkron",
     released: true,
-    statusLabel: "• Elkészült v1.1",
+    statusLabel: "• Elkészült v1.2",
     progress: 100,
     cover: "./assets/covers/resident-evil-requiem.jpg",
-    description: "Teljes magyar szinkron v1.1 telepítővel: mind az 52 történeti jelenet és a játékmenet-beszólások (1 058 magyar szinkronsor).",
-    githubUrl: "https://github.com/kriptonlabor/RE-Requiem-Magyar-Szinkron/releases/download/v1.1/Resident_Evil_Requiem_Magyar_Szinkron_v1.1_KriptonLabor.zip",
-    buttonLabel: "Letöltés v1.1 >"
+    description: "Teljes magyar szinkron v1.2 telepítővel: mind az 52 történeti jelenet + 9 mellékszereplő ElevenLabs v3 hanggal (Zeno, Harry/pilóta + 5 extra sor, Főgonosz, hotel menedzser, asszisztens, katona, apa, hangosbemondó), lip-sync időzítéssel és -14 LUFS normalizálással (1 063+ sor, 1 131 ellenőrzött hangfájl).",
+    githubUrl: "https://github.com/kriptonlabor/RE-Requiem-Magyar-Szinkron/releases/download/v1.2/Resident_Evil_Requiem_Magyar_Szinkron_v1.2_KriptonLabor.zip",
+    buttonLabel: "Letöltés v1.2 >"
   },
   {
     id: "bg3",
