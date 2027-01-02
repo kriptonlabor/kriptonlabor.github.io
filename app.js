@@ -170,6 +170,32 @@ const projects = [
     buttonLabel: "Részletek >"
   },
   {
+    id: "brokenlore-ascend",
+    title: "BrokenLore: Ascend",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    section: "planned",
+    released: false,
+    statusLabel: "• Tervezett",
+    progress: 0,
+    cover: "./assets/covers/brokenlore-ascend.jpg",
+    description: "Megjelenés: 2027. január 14. — Tervezett magyar szinkron.",
+    buttonLabel: "Tervezett >"
+  },
+  {
+    id: "metro-2039",
+    title: "METRO 2039",
+    category: "ai-szinkron",
+    categoryLabel: "AI Szinkron",
+    section: "planned",
+    released: false,
+    statusLabel: "• Tervezett",
+    progress: 0,
+    cover: "./assets/covers/metro-2039.jpg",
+    description: "Megjelenés: 2027. február 4. — Tervezett magyar szinkron.",
+    buttonLabel: "Tervezett >"
+  },
+  {
     id: "merry-nightmares",
     title: "Merry Nightmares",
     category: "magyar-felirat",
